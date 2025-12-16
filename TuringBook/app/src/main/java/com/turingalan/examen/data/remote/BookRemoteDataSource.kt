@@ -21,13 +21,14 @@ class BookRemoteDataSource @Inject constructor(
     }
 
     override suspend fun readOne(id: String): Result<Book> {
-        val response = api.search(id)
-        return if (response.isSuccessful) {
-            val book = response.body()!!.toExternal()
-            Result.success(book)
-        } else {
-            Result.failure(RuntimeException())
-        }
+        TODO("Not yet implemented")
+//        val response = api.search(id)
+//        return if (response.isSuccessful) {
+//            val book = response.body()!!.toExternal()
+//            Result.success(book)
+//        } else {
+//            Result.failure(RuntimeException())
+//        }
     }
     /*
     *         val book = _fakeBooks.firstOrNull {book -> book.id == id}
@@ -37,26 +38,27 @@ class BookRemoteDataSource @Inject constructor(
         return Result.failure(exception=BookNotFoundException())*/
 
     override suspend fun observeByQuery(search: String): Flow<Result<List<Book>>> {
-        try {
-            val response = api.search(search)
-            val finalList = mutableListOf<Book>()
-            if (response.isSuccessful) {
-                val body = response.body()!!
-                for (result in body.results) {
-                    val remoteCharacter = result.toExternal()
-                    remoteCharacter.let {
-                        finalList.add(it)
-                    }
-                }
-                Result.success(finalList)
-            }
-            else {
-                val status = response.code()
-                Result.failure(RuntimeException("Error code: $status"))
-            }
-        } catch (ex: Exception) {
-            return Result.failure(ex)
-        }
+        TODO("Not yet implemented")
+//        try {
+//            val response = api.search(search)
+//            val finalList = mutableListOf<Book>()
+//            if (response.isSuccessful) {
+//                val body = response.body()!!
+//                for (result in body.results) {
+//                    val remoteCharacter = result.toExternal()
+//                    remoteCharacter.let {
+//                        finalList.add(it)
+//                    }
+//                }
+//                Result.success(finalList)
+//            }
+//            else {
+//                val status = response.code()
+//                Result.failure(RuntimeException("Error code: $status"))
+//            }
+//        } catch (ex: Exception) {
+//            return Result.failure(ex)
+//        }
     }
 
     override suspend fun isError() {
